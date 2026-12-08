@@ -11,18 +11,18 @@ public class ChaseState : State
     {
         _owner.Anim.SetBool("Chase", true);
         _owner.Anim.SetBool("InBattle", true);
-        Debug.Log("ÃßÀû »óÅÂ·Î ÁøÀÔ");
+        Debug.Log("ì¶”ì  ìƒíƒœë¡œ ì§„ì…");
     }
 
     public override void UpdateState()
     {
         _owner.Agent.SetDestination(_owner.Target.transform.position);
-        Debug.Log("ÃßÀû »óÅÂ ¾÷µ¥ÀÌÆ®");
+        Debug.Log("ì¶”ì  ìƒíƒœ ì—…ë°ì´íŠ¸");
     }
 
     public override void ExitState()
     {
-        Debug.Log("ÃßÀû »óÅÂ¿¡¼­ ¹ş¾î³²");
+        Debug.Log("ì¶”ì  ìƒíƒœì—ì„œ ë²—ì–´ë‚¨");
         _owner.Anim.SetBool("Chase", false);
     }
 }

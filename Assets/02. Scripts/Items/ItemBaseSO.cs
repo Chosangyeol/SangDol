@@ -3,23 +3,23 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New ItemSO", menuName = "Item/ItemSO")]
 public abstract class ItemBaseSO : ScriptableObject
 {
-    [Header("¾ÆÀÌÅÛ °íÀ¯ ID")]
+    [Header("ì•„ì´í…œ ê³ ìœ  ID")]
     public string itemID;
-    [Header("¾ÆÀÌÅÛ ÀÌ¸§")]
+    [Header("ì•„ì´í…œ ì´ë¦„")]
     public string itemName;
-    [Header("¾ÆÀÌÅÛ ¾ÆÀÌÄÜ")]
+    [Header("ì•„ì´í…œ ì•„ì´ì½˜")]
     public Sprite itemIcon;
-    [Header("¾ÆÀÌÅÛ Á¾·ù")]
+    [Header("ì•„ì´í…œ ì¢…ë¥˜")]
     public ItemEnums.ItemType itemType;
-    [Header("¾ÆÀÌÅÛ µî±Ş")]
+    [Header("ì•„ì´í…œ ë“±ê¸‰")]
     public ItemEnums.ItemRarity itemRarity;
-    [Header("¾ÆÀÌÅÛ ¼³¸í")]
+    [Header("ì•„ì´í…œ ì„¤ëª…")]
     public string itemDesc;
-    [Header("¾ÆÀÌÅÛ °¡°İ")]
+    [Header("ì•„ì´í…œ ê°€ê²©")]
     public float itemPrice = 0;
-    [Header("¾ÆÀÌÅÛ ÁßÃ¸ °¡´É ¿©ºÎ")]
+    [Header("ì•„ì´í…œ ì¤‘ì²© ê°€ëŠ¥ ì—¬ë¶€")]
     public bool stackable = true;
-    [Header("¾ÆÀÌÅÛ ÃÖ´ë ÁßÃ¸ ¼ö")]
+    [Header("ì•„ì´í…œ ìµœëŒ€ ì¤‘ì²© ìˆ˜")]
     public int maxStack = 99;
 
     public abstract ItemBase CreateItem(int stack);

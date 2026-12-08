@@ -24,14 +24,14 @@ public class C_Inventory
         };
 
     /// <summary>
-    /// ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛÀÌ Ãß°¡µÈ ÈÄ È£ÃâµÇ´Â ÀÌº¥Æ®
-    /// EX) UI ¾÷µ¥ÀÌÆ®
+    /// ì¸ë²¤í† ë¦¬ì— ì•„ì´í…œì´ ì¶”ê°€ëœ í›„ í˜¸ì¶œë˜ëŠ” ì´ë²¤íŠ¸
+    /// EX) UI ì—…ë°ì´íŠ¸
     /// </summary>
     public event Action<ItemBase> OnAddItemInventory;
 
     /// <summary>
-    /// ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛÀÌ Á¦°ÅµÈ ÈÄ È£ÃâµÇ´Â ÀÌº¥Æ®
-    /// EX) UI ¾÷µ¥ÀÌÆ®
+    /// ì¸ë²¤í† ë¦¬ì— ì•„ì´í…œì´ ì œê±°ëœ í›„ í˜¸ì¶œë˜ëŠ” ì´ë²¤íŠ¸
+    /// EX) UI ì—…ë°ì´íŠ¸
     /// </summary>
     public event Action<ItemBase> OnRemoveItemInventory;
 
@@ -51,9 +51,9 @@ public class C_Inventory
     }
 
     /// <summary>
-    /// ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÏ´Â ÇÔ¼ö
+    /// ì¸ë²¤í† ë¦¬ì— ì•„ì´í…œì„ ì¶”ê°€í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
-    /// <param name="item">ÀÎº¥Åä¸®¿¡ Ãß°¡ÇÒ ¾ÆÀÌÅÛ</param>
+    /// <param name="item">ì¸ë²¤í† ë¦¬ì— ì¶”ê°€í•  ì•„ì´í…œ</param>
     public void AddItem(ItemBase item) => AddItemWithResult(item);
 
     internal int AddItemWithResult(ItemBase item)
@@ -81,7 +81,7 @@ public class C_Inventory
         if (item == null) return;
         if (item.currentStack < 1) return;
 
-        // 1. ½ºÅÃ °¡´ÉÇÑ ¾ÆÀÌÅÛÀÌ¸é ¸ÕÀú ±âÁ¸ ½ºÅÃ¿¡ Ã¤¿ò
+        // 1. ìŠ¤íƒ ê°€ëŠ¥í•œ ì•„ì´í…œì´ë©´ ë¨¼ì € ê¸°ì¡´ ìŠ¤íƒì— ì±„ì›€
         if (item.itemBaseSO.stackable && !(item is EquipItemBase))
         {
             for (int i = 0; i < items.Count; i++)
@@ -102,13 +102,13 @@ public class C_Inventory
             }
         }
 
-        // 2. ³²Àº ¼ö·®À» ºóÄ­¿¡ Ãß°¡
+        // 2. ë‚¨ì€ ìˆ˜ëŸ‰ì„ ë¹ˆì¹¸ì— ì¶”ê°€
         while (item.currentStack > 0)
         {
             int emptyIndex = FindEmptySlot();
             if (emptyIndex == -1)
             {
-                Debug.Log("ÀÎº¥Åä¸® °ø°£ ºÎÁ·");
+                Debug.Log("ì¸ë²¤í† ë¦¬ ê³µê°„ ë¶€ì¡±");
                 return;
             }
 
@@ -230,7 +230,7 @@ public class C_Inventory
         {
             if (items[i] == null)
             {
-                emptyCount++; // ºó Ä­À» ¹ß°ßÇÒ ¶§¸¶´Ù °³¼ö Áõ°¡
+                emptyCount++; // ë¹ˆ ì¹¸ì„ ë°œê²¬í•  ë•Œë§ˆë‹¤ ê°œìˆ˜ ì¦ê°€
             }
         }
         return emptyCount;
@@ -254,8 +254,8 @@ public class C_Inventory
     }
 
     /// <summary>
-    /// ÀÎº¥Åä¸®¿¡ ÀÖ´Â ¾ÆÀÌÅÛÀÇ Áö¼ÓÈ¿°ú¸¦ ÀÛµ¿½ÃÅ°´Â ÇÔ¼ö
-    /// ´ëºÎºĞÀÇ »óÈ²¿¡¼­ delta´Â Time.deltaTimeÀÌ µé¾î°¨
+    /// ì¸ë²¤í† ë¦¬ì— ìˆëŠ” ì•„ì´í…œì˜ ì§€ì†íš¨ê³¼ë¥¼ ì‘ë™ì‹œí‚¤ëŠ” í•¨ìˆ˜
+    /// ëŒ€ë¶€ë¶„ì˜ ìƒí™©ì—ì„œ deltaëŠ” Time.deltaTimeì´ ë“¤ì–´ê°
     /// </summary>
     /// <param name="delta"></param>
     public void UpdateItem(float delta)
@@ -267,9 +267,9 @@ public class C_Inventory
     }
 
     /// <summary>
-    /// ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛÀ» Á¦°ÅÇÏ´Â ÇÔ¼ö
+    /// ì¸ë²¤í† ë¦¬ì— ì•„ì´í…œì„ ì œê±°í•˜ëŠ” í•¨ìˆ˜
     /// </summary>
-    /// <param name="item">ÀÎº¥Åä¸®¿¡¼­ Á¦°ÅÇÒ ¾ÆÀÌÅÛ</param>
+    /// <param name="item">ì¸ë²¤í† ë¦¬ì—ì„œ ì œê±°í•  ì•„ì´í…œ</param>
     public void RemoveItem(ItemBase item)
     {
         if (item == null) return;

@@ -21,7 +21,7 @@ public class AttackState : State
         changeState = false;
         _isRotationComplete = false;
         _attackTimer = _owner.Stat.attackSpeed;
-        Debug.Log("°ø°İ »óÅÂ·Î ÁøÀÔ");
+        Debug.Log("ê³µê²© ìƒíƒœë¡œ ì§„ì…");
     }
 
     public override void UpdateState()
@@ -31,11 +31,11 @@ public class AttackState : State
         if (!_isRotationComplete)
         {
             Vector3 direction = _owner.Target.transform.position - _owner.transform.position;
-            direction.y = 0f; // ¼öÆòÀ¸·Î¸¸ È¸Àü
+            direction.y = 0f; // ìˆ˜í‰ìœ¼ë¡œë§Œ íšŒì „
 
             if (direction != Vector3.zero)
             {
-                // ¸ñÇ¥ ¹æÇâÀ¸·Î ºÎµå·´°Ô È¸Àü
+                // ëª©í‘œ ë°©í–¥ìœ¼ë¡œ ë¶€ë“œëŸ½ê²Œ íšŒì „
                 Quaternion targetRotation = Quaternion.LookRotation(direction);
                 _owner.transform.rotation = Quaternion.Slerp(
                     _owner.transform.rotation,
@@ -48,9 +48,9 @@ public class AttackState : State
 
                 if (angle <= 5f)
                 {
-                    _isRotationComplete = true; // È¸Àü ¿Ï·á ¼±¾ğ!
+                    _isRotationComplete = true; // íšŒì „ ì™„ë£Œ ì„ ì–¸!
                     _owner.Anim.SetTrigger("Attack");
-                    Debug.Log("Á¶ÁØ ¿Ï·á -> °ø°İ ¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı");
+                    Debug.Log("ì¡°ì¤€ ì™„ë£Œ -> ê³µê²© ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ");
                 }
             }
             return;
@@ -68,13 +68,13 @@ public class AttackState : State
                 return;
             }
         }
-        Debug.Log("°ø°İ »óÅÂ ¾÷µ¥ÀÌÆ®");
+        Debug.Log("ê³µê²© ìƒíƒœ ì—…ë°ì´íŠ¸");
     }
 
     public override void ExitState()
     {
         if (_owner.Agent != null && _owner.Agent.enabled && _owner.Agent.isOnNavMesh) _owner.Agent.isStopped = false;
-        Debug.Log("°ø°İ »óÅÂ¿¡¼­ ¹ş¾î³²");
+        Debug.Log("ê³µê²© ìƒíƒœì—ì„œ ë²—ì–´ë‚¨");
     }
 
 }

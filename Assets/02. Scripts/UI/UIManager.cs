@@ -52,7 +52,7 @@ public class UIManager : MonoBehaviour
 
         if (character == null)
         {
-            Debug.LogWarning("¾À¿¡ ÇÃ·¹ÀÌ¾î°¡ ¾ø¾î UI ÃÊ±âÈ­¸¦ ´ë±âÇÕ´Ï´Ù.");
+            Debug.LogWarning("ì”¬ì— í”Œë ˆì´ì–´ê°€ ì—†ì–´ UI ì´ˆê¸°í™”ë¥¼ ëŒ€ê¸°í•©ë‹ˆë‹¤.");
             return;
         }
 
@@ -131,7 +131,7 @@ public class UIManager : MonoBehaviour
                 openedUIList.Remove(ui);
 
             openedUIList.Add(ui);
-            Debug.Log("Ãß°¡");
+            Debug.Log("ì¶”ê°€");
         }
         else
         {

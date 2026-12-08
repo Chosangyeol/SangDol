@@ -17,22 +17,22 @@ public abstract class ItemBase
     public abstract ItemBase Clone(int stack);
 
     /// <summary>
-    /// ¾ÆÀÌÅÛÀÌ ÀÎº¥Åä¸®¿¡ Ãß°¡µÉ¶§ È£ÃâµÇ´Â ÇÔ¼ö
-    /// Inventory Å¬·¡½ºÀÇ AddItem ÇÔ¼ö¿¡¼­ È£Ãâ
-    /// EX) Äù½ºÆ® ¾ÆÀÌÅÛÀÌ ÀÎº¥Åä¸®¿¡ Ãß°¡µÉ¶§ È£Ãâ
+    /// ì•„ì´í…œì´ ì¸ë²¤í† ë¦¬ì— ì¶”ê°€ë ë•Œ í˜¸ì¶œë˜ëŠ” í•¨ìˆ˜
+    /// Inventory í´ëž˜ìŠ¤ì˜ AddItem í•¨ìˆ˜ì—ì„œ í˜¸ì¶œ
+    /// EX) í€˜ìŠ¤íŠ¸ ì•„ì´í…œì´ ì¸ë²¤í† ë¦¬ì— ì¶”ê°€ë ë•Œ í˜¸ì¶œ
     /// </summary>
     public abstract void OnAddInventory();
 
     /// <summary>
-    /// ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛÀÌ ÀÖÀ» ¶§ Áö¼ÓÀûÀ¸·Î È£ÃâµÇ´Â ÇÔ¼ö
-    /// Inventory Å¬·¡½ºÀÇ UpdateItem ÇÔ¼ö¿¡¼­ È£Ãâ
-    /// EX) ÀÏÁ¤ ½Ã°£¸¶´Ù Ã¼·ÂÀ» È¸º¹ÇÏ´Â ¾ÆÀÌÅÛ
+    /// ì¸ë²¤í† ë¦¬ì— ì•„ì´í…œì´ ìžˆì„ ë•Œ ì§€ì†ì ìœ¼ë¡œ í˜¸ì¶œë˜ëŠ” í•¨ìˆ˜
+    /// Inventory í´ëž˜ìŠ¤ì˜ UpdateItem í•¨ìˆ˜ì—ì„œ í˜¸ì¶œ
+    /// EX) ì¼ì • ì‹œê°„ë§ˆë‹¤ ì²´ë ¥ì„ íšŒë³µí•˜ëŠ” ì•„ì´í…œ
     /// </summary>
     public abstract void OnUpdateInventory(float delta);
 
     /// <summary>
-    /// ¾ÆÀÌÅÛÀÌ ÀÎº¥Åä¸®¿¡¼­ Á¦°ÅµÉ¶§ È£ÃâµÇ´Â ÇÔ¼ö
-    /// Inventory Å¬·¡½ºÀÇ RemoveItem ÇÔ¼ö¿¡¼­ È£Ãâ
+    /// ì•„ì´í…œì´ ì¸ë²¤í† ë¦¬ì—ì„œ ì œê±°ë ë•Œ í˜¸ì¶œë˜ëŠ” í•¨ìˆ˜
+    /// Inventory í´ëž˜ìŠ¤ì˜ RemoveItem í•¨ìˆ˜ì—ì„œ í˜¸ì¶œ
     /// </summary>
     public abstract void OnRemoveInventory();
 }

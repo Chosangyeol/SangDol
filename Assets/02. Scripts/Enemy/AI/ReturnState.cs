@@ -13,7 +13,7 @@ public class ReturnState : State
     {
         isReturning = true;
         _owner.Agent.speed = 10f;
-        Debug.Log("º¹±Í »óÅÂ·Î ÁøÀÔ");
+        Debug.Log("ë³µê·€ ìƒíƒœë¡œ ì§„ì…");
     }
 
     public override void UpdateState()
@@ -26,13 +26,13 @@ public class ReturnState : State
             _owner.Agent.isStopped = true;
             _owner.Agent.velocity = Vector3.zero;
         }
-        Debug.Log("º¹±Í »óÅÂ ¾÷µ¥ÀÌÆ®");
+        Debug.Log("ë³µê·€ ìƒíƒœ ì—…ë°ì´íŠ¸");
     }
 
     public override void ExitState()
     {
         if (_owner.Agent != null && _owner.Agent.enabled && _owner.Agent.isOnNavMesh) _owner.Agent.isStopped = false;
         _owner.Agent.speed = _owner.Stat.moveSpeed;
-        Debug.Log("º¹±Í »óÅÂ¿¡¼­ ¹ş¾î³²");
+        Debug.Log("ë³µê·€ ìƒíƒœì—ì„œ ë²—ì–´ë‚¨");
     }
 }

@@ -7,8 +7,8 @@ public class C_Equipment
     public CharacterModel owner;
 
     /// <summary>
-    /// ÄÉ¸¯ÅÍÀÇ ¾ÆÀÌÅÛ Âø¿ë ½½·íÀ» ÀúÀåÇÏ´Â Dictionary
-    /// ÀåÂø ¾ÆÀÌÅÛÀÇ ºÎÀ§¸¦ Key·Î »ç¿ëÇÏ°í, ÀåÂøµÈ ¾ÆÀÌÅÛÀ» Value·Î »ç¿ë
+    /// ì¼€ë¦­í„°ì˜ ì•„ì´í…œ ì°©ìš© ìŠ¬ë£»ì„ ì €ì¥í•˜ëŠ” Dictionary
+    /// ì¥ì°© ì•„ì´í…œì˜ ë¶€ìœ„ë¥¼ Keyë¡œ ì‚¬ìš©í•˜ê³ , ì¥ì°©ëœ ì•„ì´í…œì„ Valueë¡œ ì‚¬ìš©
     /// </summary>
     public Dictionary<ItemEnums.EquipItemType, EquipItemBase> equipItems = new Dictionary<ItemEnums.EquipItemType, EquipItemBase>()
     {
@@ -32,9 +32,9 @@ public class C_Equipment
     }
 
     /// <summary>
-    /// ¾ÆÀÌÅÛÀ» Âø¿ëÇÒ ¶§ È£ÃâÇÏ´Â ¸Ş¼­µå
+    /// ì•„ì´í…œì„ ì°©ìš©í•  ë•Œ í˜¸ì¶œí•˜ëŠ” ë©”ì„œë“œ
     /// </summary>
-    /// <param name="item">Âø¿ëÇÒ ¾ÆÀÌÅÛ</param>
+    /// <param name="item">ì°©ìš©í•  ì•„ì´í…œ</param>
     public void EquipItem(EquipItemBase item) => TryEquipItem(item);
 
     internal bool TryEquipItem(EquipItemBase item)
@@ -66,9 +66,9 @@ public class C_Equipment
     }
 
     /// <summary>
-    /// ¾ÆÀÌÅÛÀ» Âø¿ë ÇØÃ¼ÇÒ ¶§ È£ÃâÇÏ´Â ¸Ş¼­µå
+    /// ì•„ì´í…œì„ ì°©ìš© í•´ì²´í•  ë•Œ í˜¸ì¶œí•˜ëŠ” ë©”ì„œë“œ
     /// </summary>
-    /// <param name="equipItemType">Âø¿ë ÇØÃ¼ ÇÒ ¾ÆÀÌÅÛ ºÎÀ§</param>
+    /// <param name="equipItemType">ì°©ìš© í•´ì²´ í•  ì•„ì´í…œ ë¶€ìœ„</param>
     public void UnequipItem(ItemEnums.EquipItemType equipItemType, int inventoryIndex = 99)
         => TryUnequipItem(equipItemType, inventoryIndex);
 

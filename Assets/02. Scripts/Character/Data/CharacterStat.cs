@@ -71,7 +71,7 @@ public class CharacterStat
     public float idenMax;
     public float idenCurrent;
 
-    // ÀÏ¹İ ½ºÅÈ
+    // ì¼ë°˜ ìŠ¤íƒ¯
     public StatValue maxHp;
     public float curHp;
 
@@ -86,21 +86,21 @@ public class CharacterStat
     public int remainSkillPoint;
     public int totalSkillPoint;
 
-    // Æ¯¼ö ½ºÅÈ
+    // íŠ¹ìˆ˜ ìŠ¤íƒ¯
     /// <summary>
-    /// ¾ÆÀÌµ§Æ¼Æ¼ È¹µæ·® Áõ°¡ %
+    /// ì•„ì´ë´í‹°í‹° íšë“ëŸ‰ ì¦ê°€ %
     /// </summary>
     public StatValue idenBonus;
     /// <summary>
-    /// ¹«·ÂÈ­ ÇÇÇØ Áõ°¡ %
+    /// ë¬´ë ¥í™” í”¼í•´ ì¦ê°€ %
     /// </summary>
     public StatValue downPower;
     /// <summary>
-    /// ÄğÅ¸ÀÓ °¨¼Ò %
+    /// ì¿¨íƒ€ì„ ê°ì†Œ %
     /// </summary>
     public StatValue cooldownReduction;
     /// <summary>
-    /// ¹Ş´Â ÇÇÇØ ¹èÀ² %
+    /// ë°›ëŠ” í”¼í•´ ë°°ìœ¨ %
     /// </summary>
     public StatValue damageTakeMultiplier;
     public float dodgeCooldownReduction;
@@ -108,16 +108,16 @@ public class CharacterStat
     public int gold;
     public int statPoint;
 
-    public CharacterStat(CharacterStatSO statSO, string name = "¿ë»ç")
+    public CharacterStat(CharacterStatSO statSO, string name = "ìš©ì‚¬")
     {
-        // °íÁ¤°ª
+        // ê³ ì •ê°’
         this.characterName = name;
         this.currentLevel = 1;
         this.maxExp = 100;
         this.idenMax = 100;
         this.idenCurrent = 100;
 
-        // ÀÏ¹İ ½ºÅÈ
+        // ì¼ë°˜ ìŠ¤íƒ¯
         this.maxHp = new StatValue(statSO.maxHp);
         this.curHp = maxHp.FinalValue;
 
@@ -129,7 +129,7 @@ public class CharacterStat
         this.criticalChance = new StatValue(statSO.criticalChance);
         this.criticalDamage = new StatValue(statSO.criticalDamage);
 
-        // Æ¯¼ö ½ºÅÈ
+        // íŠ¹ìˆ˜ ìŠ¤íƒ¯
         this.idenBonus = new StatValue(statSO.idenBonus);
         this.downPower = new StatValue(statSO.downPower);
         this.cooldownReduction = new StatValue(1.0f);
@@ -156,7 +156,7 @@ public class CharacterStat
             finalDamage = Mathf.RoundToInt(maxHp.FinalValue * damage);
         }
 
-        // ¹Ş´Â ÇÇÇØ ºñÀ² Ã¼Å©
+        // ë°›ëŠ” í”¼í•´ ë¹„ìœ¨ ì²´í¬
         finalDamage = Mathf.RoundToInt(finalDamage * Mathf.Max(0f, damageTakeMultiplier.FinalValue));
 
         curHp -= finalDamage;
@@ -187,13 +187,13 @@ public class CharacterStat
     public void GainGold(int amount)
     {
         gold += amount;
-        Debug.Log($"{gold}¿ø º¸À¯");
+        Debug.Log($"{gold}ì› ë³´ìœ ");
     }
 
     public void UseGold(int amount)
     {
         gold -= amount;
-        Debug.Log($"{gold}¿ø º¸À¯");
+        Debug.Log($"{gold}ì› ë³´ìœ ");
     }
 
     public bool GetCritical()
@@ -222,13 +222,13 @@ public class CharacterStat
         statPoint++;
         totalSkillPoint++;
         AddSkillPoint();
-        Debug.Log($"·¹º§¾÷, ·¹º§ : {currentLevel} / °æÇèÄ¡ : {currentExp} / ½ºÅÈÆ÷ÀÎÆ® : {statPoint}");
-        // Ä³¸¯ÅÍ ±âº» ½ºÅİ Ãß°¡
+        Debug.Log($"ë ˆë²¨ì—…, ë ˆë²¨ : {currentLevel} / ê²½í—˜ì¹˜ : {currentExp} / ìŠ¤íƒ¯í¬ì¸íŠ¸ : {statPoint}");
+        // ìºë¦­í„° ê¸°ë³¸ ìŠ¤í…Ÿ ì¶”ê°€
 
         AddAttackDamage(false, 10f);
         AddMaxHp(false, 30f);
 
-        // ÃÖ´ë °æÇèÄ¡·® Áõ°¡ -> csv ÆÄÀÏ·Î ¹Ş¾Æ¿Ã ¿¹Á¤
+        // ìµœëŒ€ ê²½í—˜ì¹˜ëŸ‰ ì¦ê°€ -> csv íŒŒì¼ë¡œ ë°›ì•„ì˜¬ ì˜ˆì •
 
 
         if (currentExp >= maxExp)
@@ -358,7 +358,7 @@ public class CharacterStat
     #endregion
 
     #region Special Stat Methods
-    // Æ¯¼ö ½ºÅÈ
+    // íŠ¹ìˆ˜ ìŠ¤íƒ¯
     public void AddDownPower(float value)
     {
         downPower.AddFlat(value);

@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "CharacterStatSO", menuName = "SO/Character/CharacterStatSO", order = 1)]
 public class CharacterStatSO : ScriptableObject
 {
-    [Header("Ä³¸¯ÅÍ ½ºÅÈ")]
+    [Header("ìºë¦­í„° ìŠ¤íƒ¯")]
     public float maxHp;
     public float attackDamage;
 

@@ -3,7 +3,7 @@ using UnityEngine;
 public class ItemEnums
 {
     /// <summary>
-    /// ÀüÃ¼ÀûÀÎ ¾ÆÀÌÅÛÀÇ Á¾·ù ( Àåºñ, ¼Òºñ, Äù½ºÆ® µî )
+    /// ì „ì²´ì ì¸ ì•„ì´í…œì˜ ì¢…ë¥˜ ( ì¥ë¹„, ì†Œë¹„, í€˜ìŠ¤íŠ¸ ë“± )
     /// </summary>
     public enum ItemType
     {
@@ -13,7 +13,7 @@ public class ItemEnums
     }
 
     /// <summary>
-    /// ¾ÆÀÌÅÛÀÇ µî±Ş ( ÀÏ¹İ, Èñ±Í, ¿µ¿õ µî )
+    /// ì•„ì´í…œì˜ ë“±ê¸‰ ( ì¼ë°˜, í¬ê·€, ì˜ì›… ë“± )
     /// </summary>
     public enum ItemRarity
     {
@@ -25,7 +25,7 @@ public class ItemEnums
     }
 
     /// <summary>
-    /// Àåºñ ¾ÆÀÌÅÛÀÇ Âø¿ë ºÎÀ§ ( ¸Ó¸®, ¸öÅë, ´Ù¸® µî )
+    /// ì¥ë¹„ ì•„ì´í…œì˜ ì°©ìš© ë¶€ìœ„ ( ë¨¸ë¦¬, ëª¸í†µ, ë‹¤ë¦¬ ë“± )
     /// </summary>
     public enum EquipItemType
     {

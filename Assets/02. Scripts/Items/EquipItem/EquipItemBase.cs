@@ -17,7 +17,7 @@ public class EquipItemBase : ItemBase
     public override ItemBase Clone(int stack)
     {
         EquipItemBase clone = new EquipItemBase(this.itemBaseSO, stack);
-        // [ÇÙ½É 2] ¾ÆÀÌÅÛÀÌ ÀÎº¥Åä¸® ³»¿¡¼­ À§Ä¡¸¦ ¿Å±â°Å³ª º¹Á¦µÉ ¶§ °­È­ ¼öÄ¡µµ ±×´ë·Î º¹»çµÇ°Ô Ã³¸®
+        // [í•µì‹¬ 2] ì•„ì´í…œì´ ì¸ë²¤í† ë¦¬ ë‚´ì—ì„œ ìœ„ì¹˜ë¥¼ ì˜®ê¸°ê±°ë‚˜ ë³µì œë  ë•Œ ê°•í™” ìˆ˜ì¹˜ë„ ê·¸ëŒ€ë¡œ ë³µì‚¬ë˜ê²Œ ì²˜ë¦¬
         clone.currentUpgradeLevel = this.currentUpgradeLevel;
         return clone;
     }
@@ -29,7 +29,7 @@ public class EquipItemBase : ItemBase
 
     public override void OnAddInventory()
     {
-        Debug.Log("ÀÎº¥Åä¸® Ãß°¡ : " + itemBaseSO.itemName);
+        Debug.Log("ì¸ë²¤í† ë¦¬ ì¶”ê°€ : " + itemBaseSO.itemName);
         GameEvent.OnGetItem?.Invoke(itemBaseSO.itemID);
     }
 

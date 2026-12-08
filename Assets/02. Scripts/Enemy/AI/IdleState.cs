@@ -13,7 +13,7 @@ public class IdleState : State
 
     public override void EnterState()
     {
-        Debug.Log("´ë±â »óÅÂ·Î ÁøÀÔ");
+        Debug.Log("ëŒ€ê¸° ìƒíƒœë¡œ ì§„ì…");
         patrolDelay = 3f;
         canPatrol = false;
         _owner.Anim.SetBool("Patrol", false);
@@ -30,7 +30,7 @@ public class IdleState : State
 
     public override void ExitState()
     {
-        Debug.Log("´ë±â »óÅÂ¿¡¼­ ¹ş¾î³²");
+        Debug.Log("ëŒ€ê¸° ìƒíƒœì—ì„œ ë²—ì–´ë‚¨");
     }
 
 }

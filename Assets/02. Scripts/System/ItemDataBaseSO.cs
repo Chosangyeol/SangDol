@@ -11,7 +11,7 @@ using UnityEditor.Searcher;
 [CreateAssetMenu(fileName = "New ItemDataBaseSO", menuName = "System/ItemDataBaseSO")]
 public class ItemDataBaseSO : ScriptableObject
 {
-    [Header("¾ÆÀÌÅÛ µ¥ÀÌÅÍº£ÀÌ½º")]
+    [Header("ì•„ì´í…œ ë°ì´í„°ë² ì´ìŠ¤")]
     public List<ItemBaseSO> itemDataBase = new List<ItemBaseSO>();
     public List<EquipItemSO> equipItemDataBase = new List<EquipItemSO>();
 
@@ -37,14 +37,14 @@ public class ItemDataBaseSO : ScriptableObject
             }
         }
 
-        // ÇØ´çÇÏ´Â ¹üÀ§¸¦ Ã£Áö ¸øÇß°Å³ª, ¸®½ºÆ®¿¡ ¾ÆÀÌÅÛÀÌ ¾ø´Â °æ¿ì
-        Debug.LogWarning($"µ¥ÀÌÅÍº£ÀÌ½º¿¡ ID°¡ '{itemID}'ÀÎ ¾ÆÀÌÅÛÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù! (ID ¹üÀ§¸¦ È®ÀÎÇØÁÖ¼¼¿ä)");
+        // í•´ë‹¹í•˜ëŠ” ë²”ìœ„ë¥¼ ì°¾ì§€ ëª»í–ˆê±°ë‚˜, ë¦¬ìŠ¤íŠ¸ì— ì•„ì´í…œì´ ì—†ëŠ” ê²½ìš°
+        Debug.LogWarning($"ë°ì´í„°ë² ì´ìŠ¤ì— IDê°€ '{itemID}'ì¸ ì•„ì´í…œì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤! (ID ë²”ìœ„ë¥¼ í™•ì¸í•´ì£¼ì„¸ìš”)");
         return null;
     }
 
 
     #if UNITY_EDITOR
-    [ContextMenu("CSV¿¡¼­ ¾ÆÀÌÅÛ SO ÆÄÀÏ ÀÚµ¿ »ı¼º/°»½ÅÇÏ±â")]
+    [ContextMenu("CSVì—ì„œ ì•„ì´í…œ SO íŒŒì¼ ìë™ ìƒì„±/ê°±ì‹ í•˜ê¸°")]
 
     public void GenerateItemSOFromCSV()
     {
@@ -60,7 +60,7 @@ public class ItemDataBaseSO : ScriptableObject
 
         if (csvFile == null)
         {
-            Debug.LogError("¸®¼Ò½º Æú´õ¿¡ ¾ÆÀÌÅÛ csvÆÄÀÏÀÌ ¾ø½À´Ï´Ù.");
+            Debug.LogError("ë¦¬ì†ŒìŠ¤ í´ë”ì— ì•„ì´í…œ csvíŒŒì¼ì´ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -146,7 +146,7 @@ public class ItemDataBaseSO : ScriptableObject
 
         if (csvFile == null )
         {
-            Debug.LogError("¸®¼Ò½º Æú´õ¿¡ ¾ÆÀÌÅÛ csvÆÄÀÏÀÌ ¾ø½À´Ï´Ù.");
+            Debug.LogError("ë¦¬ì†ŒìŠ¤ í´ë”ì— ì•„ì´í…œ csvíŒŒì¼ì´ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 

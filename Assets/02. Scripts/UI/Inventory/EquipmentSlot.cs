@@ -13,10 +13,10 @@ public class EquipmentSlot : MonoBehaviour,
     IPointerEnterHandler,
     IPointerExitHandler
 {
-    [Header("Àåºñ ½½·Ô Á¤º¸")]
+    [Header("ì¥ë¹„ ìŠ¬ë¡¯ ì •ë³´")]
     public ItemEnums.EquipItemType equipType;
 
-    [Header("UI ±¸¼º ¿ä¼Ò")]
+    [Header("UI êµ¬ì„± ìš”ì†Œ")]
     [SerializeField] private Image iconImage;
     [SerializeField] private GameObject highlight;
 
@@ -38,7 +38,7 @@ public class EquipmentSlot : MonoBehaviour,
     private Image dragIcon;
     private RectTransform dragIconRect;
 
-    #region »ı¼º ¹× ÃÊ±âÈ­
+    #region ìƒì„± ë° ì´ˆê¸°í™”
     public void Init(C_Equipment equipment, ItemEnums.EquipItemType equipType, ItemTooltip tooltip)
     {
         _equipment = equipment;
@@ -66,7 +66,7 @@ public class EquipmentSlot : MonoBehaviour,
     }
     #endregion
 
-    #region Å¬¸¯
+    #region í´ë¦­
     public void OnPointerClick(PointerEventData eventData)
     {
         ItemBase item = equipItem;
@@ -82,16 +82,16 @@ public class EquipmentSlot : MonoBehaviour,
 
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            Debug.Log("ÁÂÅ¬¸¯ ; " + item.itemBaseSO.itemName);
+            Debug.Log("ì¢Œí´ë¦­ ; " + item.itemBaseSO.itemName);
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
-            Debug.Log("¿ìÅ¬¸¯ : " + item.itemBaseSO.itemName);
+            Debug.Log("ìš°í´ë¦­ : " + item.itemBaseSO.itemName);
         }
     }
     #endregion
 
-    #region µå·¡±× & µå¶ø
+    #region ë“œë˜ê·¸ & ë“œë
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (equipItem == null || rootCanvas == null) return;
@@ -160,16 +160,16 @@ public class EquipmentSlot : MonoBehaviour,
     }
     #endregion
 
-    #region ¾ÆÀÌÅÛ ÅøÆÁ Ãâ·Â
+    #region ì•„ì´í…œ íˆ´íŒ ì¶œë ¥
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (equipItem == null || rootCanvas == null) return;
         if (tooltip == null) return;
 
-        // tooltip À§Ä¡ ÁöÁ¤
+        // tooltip ìœ„ì¹˜ ì§€ì •
         tooltip.ToggleTooltip(true, this.GetComponent<RectTransform>(), equipItem);
 
-        // tooltip¿¡ ¾ÆÀÌÅÛ Á¤º¸ ÀÔ·Â
+        // tooltipì— ì•„ì´í…œ ì •ë³´ ì…ë ¥
 
     }
 

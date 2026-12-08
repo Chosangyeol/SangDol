@@ -3,13 +3,13 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "CharacterStatSO", menuName = "SO/Character/EnemyStatSO", order = 2)]
 public class EnemyStatSO : ScriptableObject
 {
-    [Header("Àû ¼¼ÆÃ°ª")]
+    [Header("ì  ì„¸íŒ…ê°’")]
     public string enemyID;
     public string enemyName;
     public bool isAggressive = false;
     public bool canDown = false;
 
-    [Header("Àû ½ºÅÈ")]
+    [Header("ì  ìŠ¤íƒ¯")]
     public int maxHp;
     public float level;
     public float attackDamage;
@@ -17,11 +17,11 @@ public class EnemyStatSO : ScriptableObject
     public float attackSpeed = 1f;
     public float down = 100f;
 
-    [Header("¹üÀ§ ¼³Á¤")]
+    [Header("ë²”ìœ„ ì„¤ì •")]
     public float detactRange = 5f;
     public float attackRange = 2f;
 
-    [Header("Àû µå¶ø Å×ÀÌºí")]
+    [Header("ì  ë“œë í…Œì´ë¸”")]
     public float expAmount = 0f;
     public int goldAmount = 0;
     public ItemDropTableSO dropTableSO;

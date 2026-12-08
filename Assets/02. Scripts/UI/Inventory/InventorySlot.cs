@@ -12,10 +12,10 @@ public class InventorySlot : MonoBehaviour,
     IPointerEnterHandler,
     IPointerExitHandler
 {
-    [Header("¾ÆÀÌÅÛ ½½·í Á¤º¸")]
+    [Header("ì•„ì´í…œ ìŠ¬ë£» ì •ë³´")]
     public int slotIndex;
 
-    [Header("UI ±¸¼º ¿ä¼Ò")]
+    [Header("UI êµ¬ì„± ìš”ì†Œ")]
     [SerializeField] private Image iconImage;
     [SerializeField] private GameObject highlight;
     [SerializeField] private TMP_Text stackText;
@@ -39,7 +39,7 @@ public class InventorySlot : MonoBehaviour,
     internal C_Inventory Inventory => _inventory;
     internal bool HasValidDrag => dragIcon != null && draggedItem != null && ReferenceEquals(draggedItem, currentItem);
 
-    #region »ı¼º ¹× »õ·Î°íÄ§
+    #region ìƒì„± ë° ìƒˆë¡œê³ ì¹¨
     public void Init(C_Inventory inventory, C_Equipment equipment, int index,ItemTooltip tooltip)
     {
         _inventory = inventory;
@@ -80,7 +80,7 @@ public class InventorySlot : MonoBehaviour,
     }
     #endregion
 
-    #region Å¬¸¯
+    #region í´ë¦­
     public void OnPointerClick(PointerEventData eventData)
     {
         ItemBase item = CurrentItem;
@@ -96,12 +96,12 @@ public class InventorySlot : MonoBehaviour,
             }
             return;
         }
-        Debug.Log($"½½·Ô {slotIndex} Å¬¸¯µÊ");
+        Debug.Log($"ìŠ¬ë¡¯ {slotIndex} í´ë¦­ë¨");
     }
 
     #endregion
 
-    #region µå·¡±× & µå¶ø
+    #region ë“œë˜ê·¸ & ë“œë
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (CurrentItem == null || rootCanvas == null) return;
@@ -143,7 +143,7 @@ public class InventorySlot : MonoBehaviour,
     public void OnEndDrag(PointerEventData eventData)
     {
         if (!droppedOnSlot)
-            Debug.Log("¾ÆÀÌÅÛ ¹ö¸®±â");
+            Debug.Log("ì•„ì´í…œ ë²„ë¦¬ê¸°");
 
         if (dragIcon != null)
             Destroy(dragIcon.gameObject);
@@ -183,16 +183,16 @@ public class InventorySlot : MonoBehaviour,
     }
     #endregion
 
-    #region ¾ÆÀÌÅÛ ÅøÆÁ Ãâ·Â
+    #region ì•„ì´í…œ íˆ´íŒ ì¶œë ¥
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (currentItem == null) return;
         if (tooltip == null) return;
 
-        // tooltip À§Ä¡ ÁöÁ¤
+        // tooltip ìœ„ì¹˜ ì§€ì •
         tooltip.ToggleTooltip(true,this.GetComponent<RectTransform>(),currentItem);
 
-        // tooltip¿¡ ¾ÆÀÌÅÛ Á¤º¸ ÀÔ·Â
+        // tooltipì— ì•„ì´í…œ ì •ë³´ ì…ë ¥
 
     }
 
@@ -206,18 +206,18 @@ public class InventorySlot : MonoBehaviour,
     }
     #endregion
 
-    #region ÀÎº¥Åä¸® ¾×¼Ç
+    #region ì¸ë²¤í† ë¦¬ ì•¡ì…˜
     private void Select(ItemBase item)
     {
-        Debug.Log("¾ÆÀÌÅÛ ¼±ÅÃ");
+        Debug.Log("ì•„ì´í…œ ì„ íƒ");
         //highlight?.SetActive(true);
-        // ¾ÆÀÌÅÛ Á¤º¸ UI È£Ãâ
+        // ì•„ì´í…œ ì •ë³´ UI í˜¸ì¶œ
     }
 
     private void OpenContextMenu(ItemBase item)
     {
-        // ÄÁÅØ½ºÆ® ¸Ş´º UI È£Ãâ
-        Debug.Log(item.itemBaseSO.itemName + " ÄÁÅØ½ºÆ® ¸Ş´º ¿­¸²");
+        // ì»¨í…ìŠ¤íŠ¸ ë©”ë‰´ UI í˜¸ì¶œ
+        Debug.Log(item.itemBaseSO.itemName + " ì»¨í…ìŠ¤íŠ¸ ë©”ë‰´ ì—´ë¦¼");
     }
     #endregion
 }

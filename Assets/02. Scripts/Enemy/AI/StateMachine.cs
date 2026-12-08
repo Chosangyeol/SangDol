@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class StateMachine
 {
-    // ¸ó½ºÅÍÀÇ ÇöÀç »óÅÂ
+    // ëª¬ìŠ¤í„°ì˜ í˜„ì¬ ìƒíƒœ
     public State CurState { get; set; }
-    // ¸ó½ºÅÍ ÀÚ½Å
+    // ëª¬ìŠ¤í„° ìì‹ 
     private EnemyModel _owner;
 
-    // FSM »ı¼ºÀÚ
+    // FSM ìƒì„±ì
     public StateMachine(EnemyModel owner)
     {
         _owner = owner;
@@ -15,9 +15,9 @@ public class StateMachine
     }
 
     /// <summary>
-    /// ÇØ´ç ¸ó½ºÅÍÀÇ ÇöÀç »óÅÂ(IState)¸¦ ´Ù¸¥ »óÅÂ·Î ÀüÈ¯ÇÒ ¶§ È£ÃâµÇ´Â ¸Ş¼­µå
+    /// í•´ë‹¹ ëª¬ìŠ¤í„°ì˜ í˜„ì¬ ìƒíƒœ(IState)ë¥¼ ë‹¤ë¥¸ ìƒíƒœë¡œ ì „í™˜í•  ë•Œ í˜¸ì¶œë˜ëŠ” ë©”ì„œë“œ
     /// </summary>
-    /// <param name="newState">ÀüÈ¯ ÇÒ »óÅÂ</param>
+    /// <param name="newState">ì „í™˜ í•  ìƒíƒœ</param>
     public void ChangeState(State newState)
     {
         if (newState == null)
@@ -33,7 +33,7 @@ public class StateMachine
     }
 
     /// <summary>
-    /// ÇØ´ç ¸ó½ºÅÍÀÇ ÇöÀç »óÅÂÀÇ ¸Å ÇÁ·¹ÀÓ¸¶´Ù È£ÃâµÇ´Â ¸Ş¼­µå¸¦ È£ÃâÇÏ´Â ¸Ş¼­µå
+    /// í•´ë‹¹ ëª¬ìŠ¤í„°ì˜ í˜„ì¬ ìƒíƒœì˜ ë§¤ í”„ë ˆì„ë§ˆë‹¤ í˜¸ì¶œë˜ëŠ” ë©”ì„œë“œë¥¼ í˜¸ì¶œí•˜ëŠ” ë©”ì„œë“œ
     /// </summary>
     public void UpdateState()
     {

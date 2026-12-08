@@ -7,24 +7,24 @@ public class SurvivalPattern1 : MonoBehaviour
 
     public GameObject parent;
 
-    [Header("ÆÐÅÏ ¼³Á¤")]
-    public SpriteRenderer centerSymbol; // °¡¿îµ¥ ³ªÅ¸³¯ ¹®¾çÀÇ SpriteRenderer
-    public Sprite[] suitSprites;        // 4°¡Áö ¹®¾ç ½ºÇÁ¶óÀÌÆ® (0:½ºÆäÀÌµå, 1:ÇÏÆ®, 2:´ÙÀÌ¾Æ, 3:Å¬·Î¹ö)
-    public GameObject[] safeZones;       // 4°³ÀÇ Ä«µå(¾ÈÀüÁö´ë) À§Ä¡ (À§ ½ºÇÁ¶óÀÌÆ® ¹è¿­°ú ¼ø¼­¸¦ ¸ÂÃçÁÖ¼¼¿ä)
+    [Header("íŒ¨í„´ ì„¤ì •")]
+    public SpriteRenderer centerSymbol; // ê°€ìš´ë° ë‚˜íƒ€ë‚  ë¬¸ì–‘ì˜ SpriteRenderer
+    public Sprite[] suitSprites;        // 4ê°€ì§€ ë¬¸ì–‘ ìŠ¤í”„ë¼ì´íŠ¸ (0:ìŠ¤íŽ˜ì´ë“œ, 1:í•˜íŠ¸, 2:ë‹¤ì´ì•„, 3:í´ë¡œë²„)
+    public GameObject[] safeZones;       // 4ê°œì˜ ì¹´ë“œ(ì•ˆì „ì§€ëŒ€) ìœ„ì¹˜ (ìœ„ ìŠ¤í”„ë¼ì´íŠ¸ ë°°ì—´ê³¼ ìˆœì„œë¥¼ ë§žì¶°ì£¼ì„¸ìš”)
     public Animator test;
 
-    private Transform player;            // ÇÃ·¹ÀÌ¾îÀÇ À§Ä¡
+    private Transform player;            // í”Œë ˆì´ì–´ì˜ ìœ„ì¹˜
 
-    [Header("Å¸ÀÌ¸Ó ¹× ¼³Á¤ °ª")]
-    public float fadeDuration = 1.0f;   // ¼­¼­È÷ ³ªÅ¸³ª°í »ç¶óÁö´Â ½Ã°£ (ÃÊ)
-    public float patternDuration = 3.0f;// ¹®¾çÀÌ ¿ÏÀüÈ÷ º¸ÀÌ°í À¯ÁöµÇ´Â ½Ã°£ (ÀÌ ½Ã°£ ¾È¿¡ ÀÌµ¿ÇØ¾ß ÇÔ)
-    public float safeRadius = 1.5f;     // ¾ÈÀüÁö´ë ÀÎÁ¤ ¹üÀ§ (°Å¸®)
+    [Header("íƒ€ì´ë¨¸ ë° ì„¤ì • ê°’")]
+    public float fadeDuration = 1.0f;   // ì„œì„œížˆ ë‚˜íƒ€ë‚˜ê³  ì‚¬ë¼ì§€ëŠ” ì‹œê°„ (ì´ˆ)
+    public float patternDuration = 3.0f;// ë¬¸ì–‘ì´ ì™„ì „ížˆ ë³´ì´ê³  ìœ ì§€ë˜ëŠ” ì‹œê°„ (ì´ ì‹œê°„ ì•ˆì— ì´ë™í•´ì•¼ í•¨)
+    public float safeRadius = 1.5f;     // ì•ˆì „ì§€ëŒ€ ì¸ì • ë²”ìœ„ (ê±°ë¦¬)
 
     private int currentPatternIndex = -1;
 
     void Start()
     {
-        // ½ÃÀÛÇÒ ¶§ °¡¿îµ¥ ¹®¾çÀ» Åõ¸íÇÏ°Ô ¸¸µì´Ï´Ù.
+        // ì‹œìž‘í•  ë•Œ ê°€ìš´ë° ë¬¸ì–‘ì„ íˆ¬ëª…í•˜ê²Œ ë§Œë“­ë‹ˆë‹¤.
         Color c = centerSymbol.color;
         c.a = 0f;
         centerSymbol.color = c;
@@ -36,7 +36,7 @@ public class SurvivalPattern1 : MonoBehaviour
         player = boss.Target.transform;
     }
 
-    // ¾Ö´Ï¸ÞÀÌ¼ÇÀÌ Á¾·áµÉ ¶§ ÀÌ ÇÔ¼ö¸¦ È£ÃâÇØÁÖ¼¼¿ä (Animation Event µî È°¿ë)
+    // ì• ë‹ˆë©”ì´ì…˜ì´ ì¢…ë£Œë  ë•Œ ì´ í•¨ìˆ˜ë¥¼ í˜¸ì¶œí•´ì£¼ì„¸ìš” (Animation Event ë“± í™œìš©)
     public void StartPattern()
     {
         StartCoroutine(ExecutePatternRoutine());
@@ -44,26 +44,26 @@ public class SurvivalPattern1 : MonoBehaviour
 
     private IEnumerator ExecutePatternRoutine()
     {
-        // 1. ·£´ý ¹®¾ç ¼±ÅÃ
+        // 1. ëžœë¤ ë¬¸ì–‘ ì„ íƒ
         currentPatternIndex = Random.Range(0, suitSprites.Length);
         centerSymbol.sprite = suitSprites[currentPatternIndex];
 
-        // 2. ¼­¼­È÷ ³ªÅ¸³ª±â (Fade In)
+        // 2. ì„œì„œížˆ ë‚˜íƒ€ë‚˜ê¸° (Fade In)
         yield return StartCoroutine(FadeRoutine(0f, 1f, fadeDuration));
 
-        // 3. ÇÃ·¹ÀÌ¾î°¡ ÀÌµ¿ÇÒ ¼ö ÀÖµµ·Ï ´ë±â
+        // 3. í”Œë ˆì´ì–´ê°€ ì´ë™í•  ìˆ˜ ìžˆë„ë¡ ëŒ€ê¸°
         yield return new WaitForSeconds(patternDuration);
 
         yield return new WaitForSeconds(1.5f);
 
-        // 4. »ýÁ¸ ¿©ºÎ ÆÇÁ¤ (¹®¾çÀÌ »ç¶óÁö±â Á÷ÀüÀÌ³ª ½ÃÀÛÇÒ ¶§ ÆÇÁ¤)
+        // 4. ìƒì¡´ ì—¬ë¶€ íŒì • (ë¬¸ì–‘ì´ ì‚¬ë¼ì§€ê¸° ì§ì „ì´ë‚˜ ì‹œìž‘í•  ë•Œ íŒì •)
         CheckSurvival();
 
-        // 5. ¼­¼­È÷ »ç¶óÁö±â (Fade Out)
+        // 5. ì„œì„œížˆ ì‚¬ë¼ì§€ê¸° (Fade Out)
         yield return StartCoroutine(FadeRoutine(1f, 0f, fadeDuration));
     }
 
-    // Åõ¸íµµ¸¦ Á¶ÀýÇÏ´Â ÄÚ·çÆ¾
+    // íˆ¬ëª…ë„ë¥¼ ì¡°ì ˆí•˜ëŠ” ì½”ë£¨í‹´
     private IEnumerator FadeRoutine(float startAlpha, float endAlpha, float duration)
     {
         float elapsedTime = 0f;
@@ -74,14 +74,14 @@ public class SurvivalPattern1 : MonoBehaviour
             elapsedTime += Time.deltaTime;
             color.a = Mathf.Lerp(startAlpha, endAlpha, elapsedTime / duration);
             centerSymbol.color = color;
-            yield return null; // ´ÙÀ½ ÇÁ·¹ÀÓ±îÁö ´ë±â
+            yield return null; // ë‹¤ìŒ í”„ë ˆìž„ê¹Œì§€ ëŒ€ê¸°
         }
 
         color.a = endAlpha;
         centerSymbol.color = color;
     }
 
-    // ÇÃ·¹ÀÌ¾î°¡ ¿Ã¹Ù¸¥ Ä«µå À§¿¡ ÀÖ´ÂÁö È®ÀÎÇÏ´Â ÇÔ¼ö
+    // í”Œë ˆì´ì–´ê°€ ì˜¬ë°”ë¥¸ ì¹´ë“œ ìœ„ì— ìžˆëŠ”ì§€ í™•ì¸í•˜ëŠ” í•¨ìˆ˜
     private void CheckSurvival()
     {
         if (currentPatternIndex == -1) return;
@@ -91,12 +91,12 @@ public class SurvivalPattern1 : MonoBehaviour
 
         if (target.Length > 0)
         {
-            Debug.Log("»ýÁ¸ ¼º°ø! Á¤´ä Ä«µå À§¿¡ ÀÖ½À´Ï´Ù.");
-            // »ýÁ¸ Ã³¸® (ÀÌÆåÆ® Àç»ý µî)
+            Debug.Log("ìƒì¡´ ì„±ê³µ! ì •ë‹µ ì¹´ë“œ ìœ„ì— ìžˆìŠµë‹ˆë‹¤.");
+            // ìƒì¡´ ì²˜ë¦¬ (ì´íŽ™íŠ¸ ìž¬ìƒ ë“±)
         }
         else
         {
-            Debug.Log("»ýÁ¸ ½ÇÆÐ... µ¥¹ÌÁö¸¦ ÀÔ°Å³ª »ç¸ÁÇÕ´Ï´Ù.");
+            Debug.Log("ìƒì¡´ ì‹¤íŒ¨... ë°ë¯¸ì§€ë¥¼ ìž…ê±°ë‚˜ ì‚¬ë§í•©ë‹ˆë‹¤.");
             player.GetComponent<CharacterModel>().Damaged(2.0f, true);
         }
 

@@ -11,25 +11,25 @@ using UnityEngine.Rendering;
 
 public class CharacterModel : MonoBehaviour
 {
-    [Header("Ä«¸Ş¶ó ¼³Á¤")]
+    [Header("ì¹´ë©”ë¼ ì„¤ì •")]
     public Camera mainCam;
     public LayerMask groundLayer;
     public GameObject camContainer;
     public CinemachineVirtualCamera[] cams;
     public Transform textPos;
 
-    [Header("Ä³¸¯ÅÍ ±âº» ¼³Á¤")]
+    [Header("ìºë¦­í„° ê¸°ë³¸ ì„¤ì •")]
     public CharacterStatSO characterStatSO;
     public int inventorySlotSize = 30;
     public LayerMask interactableLayer;
     public float interactableDistance = 3f;
     public PoolableMono levelUpEffect;
 
-    [Header("½ºÅ³ ¼³Á¤")]
+    [Header("ìŠ¤í‚¬ ì„¤ì •")]
     public Skill_ZSO skill_ZSO;
     public Skill_SpaceSO skill_SpaceSO;
 
-    [Header("¼ºÈç ¼³Á¤")]
+    [Header("ì„±í” ì„¤ì •")]
     public BuffSO lv5ABuffSO;
     public BuffSO lv5BBuffSO;
     public BuffSO lv6ABuffSO;
@@ -37,7 +37,7 @@ public class CharacterModel : MonoBehaviour
     public BuffSO stunSO;
     public GameObject clonePrefeb;
 
-    [Header("¾Æµ§ ¼³Á¤")]
+    [Header("ì•„ë´ ì„¤ì •")]
     public float attackTick = 0.2f;
     public float damageMultiplier = 0.5f;
     private Coroutine attackCoroutine;
@@ -49,7 +49,7 @@ public class CharacterModel : MonoBehaviour
     public PoolableMono idenChargeEffect;
     public PoolableMono idenAttack2Effect;
 
-    [Header("Ä³¸¯ÅÍ »óÅÂ")]
+    [Header("ìºë¦­í„° ìƒíƒœ")]
     public bool canMove = true;
     public bool canUse = true;
     public bool canAttack = true;
@@ -94,7 +94,7 @@ public class CharacterModel : MonoBehaviour
     public C_Stigma Stigma => stigma; 
 
     /// <summary>
-    /// Ä³¸¯ÅÍ ÀÌº¥Æ®
+    /// ìºë¦­í„° ì´ë²¤íŠ¸
     /// </summary>
     public event Action<CharacterModel, float, bool, EnemyBase> OnHitTarget;
     public event Action<float> OnTakeDamage;
@@ -231,7 +231,7 @@ public class CharacterModel : MonoBehaviour
         canUse = canAct;
     }
 
-    #region ÀÏ¹İ °ø°İ
+    #region ì¼ë°˜ ê³µê²©
     public void OnComboStart()
     {
         if (isIdenOn)
@@ -239,15 +239,15 @@ public class CharacterModel : MonoBehaviour
             if (attackCoroutine == null)
             {
                 playerController.isAttacking = true;
-                canMove = false; // ¿¬Å¸ Áß ÀÌµ¿ ºÒ°¡ Ã³¸®
+                canMove = false; // ì—°íƒ€ ì¤‘ ì´ë™ ë¶ˆê°€ ì²˜ë¦¬
 
-                // ¿¬Å¸ ·çÇÁ ¾Ö´Ï¸ŞÀÌ¼Ç ½ÇÇà (Trigger°¡ ¾Æ´Ñ Bool »ç¿ë)
+                // ì—°íƒ€ ë£¨í”„ ì• ë‹ˆë©”ì´ì…˜ ì‹¤í–‰ (Triggerê°€ ì•„ë‹Œ Bool ì‚¬ìš©)
                 Anim.SetBool("IsIden", true);
 
                 attackCoroutine = StartCoroutine(RapidAttackRoutine());
             }
         }
-        // 2. ÀÏ¹İ »óÅÂÀÏ ¶§ -> ±âÁ¸ ÄŞº¸ °ø°İ ½ÃÀÛ
+        // 2. ì¼ë°˜ ìƒíƒœì¼ ë•Œ -> ê¸°ì¡´ ì½¤ë³´ ê³µê²© ì‹œì‘
         else
         {
             if (playerController.nextAttackReady || playerController.isAttackHeld)
@@ -275,7 +275,7 @@ public class CharacterModel : MonoBehaviour
         }
         else
         {
-            // (ÀÏ¹İ °ø°İ Ã³¸® ·ÎÁ÷ µ¿ÀÏ)
+            // (ì¼ë°˜ ê³µê²© ì²˜ë¦¬ ë¡œì§ ë™ì¼)
             if (playerController.isAttackHeld)
             {
                 playerController.currentCombo = 0;
@@ -292,19 +292,19 @@ public class CharacterModel : MonoBehaviour
 
     private IEnumerator RapidAttackRoutine()
     {
-        while (true) // ¸¶¿ì½º¸¦ ¶¼¼­ OnAttackEnd°¡ È£ÃâµÉ ¶§±îÁö ¹«ÇÑ ¹İº¹
+        while (true) // ë§ˆìš°ìŠ¤ë¥¼ ë–¼ì„œ OnAttackEndê°€ í˜¸ì¶œë  ë•Œê¹Œì§€ ë¬´í•œ ë°˜ë³µ
         {
-            PerformRapidHit(); // µ¥¹ÌÁö ÆÇÁ¤
+            PerformRapidHit(); // ë°ë¯¸ì§€ íŒì •
             AudioManager.instance.PlaySFX(C_Enums.SFX_List.Player_Iden_Attack);
-            yield return new WaitForSeconds(attackTick); // Æ½ ÁÖ±â¸¸Å­ ´ë±â
+            yield return new WaitForSeconds(attackTick); // í‹± ì£¼ê¸°ë§Œí¼ ëŒ€ê¸°
         }
     }
 
     private void PerformRapidHit()
     {
-        // ¼ö¶ó°áÀÇ È÷Æ®¹Ú½º (¿øÇü ¶Ç´Â ¹Ú½ºÇü µî ±âÈ¹¿¡ ¸Â°Ô ¼öÁ¤)
+        // ìˆ˜ë¼ê²°ì˜ íˆíŠ¸ë°•ìŠ¤ (ì›í˜• ë˜ëŠ” ë°•ìŠ¤í˜• ë“± ê¸°íšì— ë§ê²Œ ìˆ˜ì •)
         float hitRadius = 3.5f;
-        float hitAngle = 120f; // ¼ö¶ó°áÀº ¹üÀ§°¡ Á» ´õ ³Ğ°Ô ¼³Á¤
+        float hitAngle = 120f; // ìˆ˜ë¼ê²°ì€ ë²”ìœ„ê°€ ì¢€ ë” ë„“ê²Œ ì„¤ì •
 
         StartCoroutine(IdenRapidEffect());
 
@@ -319,11 +319,11 @@ public class CharacterModel : MonoBehaviour
 
         if (stigma != null && stigma.HasStigma(EStigmaType.Lv8_B))
         {
-            // ÇöÀç Ã¼·Â ºñÀ² °è»ê (0 ~ 1 »çÀÌ)
+            // í˜„ì¬ ì²´ë ¥ ë¹„ìœ¨ ê³„ì‚° (0 ~ 1 ì‚¬ì´)
             float hpPercent = (float)Stat.Stat.curHp / Stat.Stat.maxHp.FinalValue;
             if (hpPercent <= 0.3f)
             {
-                baseDmg *= 1.3f; // ÁÖ´Â ÇÇÇØ 30% Áõ°¡
+                baseDmg *= 1.3f; // ì£¼ëŠ” í”¼í•´ 30% ì¦ê°€
             }
         }
         bool isCritical = GetCritical();
@@ -336,7 +336,7 @@ public class CharacterModel : MonoBehaviour
             knockDownPower = 1,
             isCounterable = true,
             isCritical = isCritical,
-            isHeadattack = true, // ¼ö¶ó°áÀº º¸Åë Çìµå¾îÅÃ
+            isHeadattack = true, // ìˆ˜ë¼ê²°ì€ ë³´í†µ í—¤ë“œì–´íƒ
             isBackattack = false
         };
 
@@ -354,7 +354,7 @@ public class CharacterModel : MonoBehaviour
 
                 if (Vector3.Angle(myForward, dir) <= hitAngle / 2f)
                 {
-                    hitEnemies.Add(enemy); // Áßº¹ Å¸°İ ¹æÁö
+                    hitEnemies.Add(enemy); // ì¤‘ë³µ íƒ€ê²© ë°©ì§€
                     enemy.Damaged(info);
 
                     OnHitTarget?.Invoke(this, info.damage, true, enemy);
@@ -366,7 +366,7 @@ public class CharacterModel : MonoBehaviour
     IEnumerator IdenRapidEffect()
     {
         PoolableMono effect = PoolManager.Instance.Pop(idenAttack1Effect.name);
-        effect.transform.position = transform.position + transform.forward * 2f; // ¿¹½Ã·Î Ä³¸¯ÅÍ ¸Ó¸® À§¿¡ À§Ä¡
+        effect.transform.position = transform.position + transform.forward * 2f; // ì˜ˆì‹œë¡œ ìºë¦­í„° ë¨¸ë¦¬ ìœ„ì— ìœ„ì¹˜
         effect.transform.rotation = Quaternion.LookRotation(transform.forward);
         yield return new WaitForSeconds(attackTick);
         PoolManager.Instance.Push(effect);
@@ -433,18 +433,18 @@ public class CharacterModel : MonoBehaviour
             case 0:
                 hitRadius = 3f;
                 hitAngle = 90f;
-                damageMultiplier = 1f; // Ã¹ ¹øÂ° °ø°İÀº ±âº» µ¥¹ÌÁö
+                damageMultiplier = 1f; // ì²« ë²ˆì§¸ ê³µê²©ì€ ê¸°ë³¸ ë°ë¯¸ì§€
                 break;
             case 1:
                 hitRadius = 3f;
                 hitAngle = 90f;
-                damageMultiplier = 1f; // µÎ ¹øÂ° °ø°İÀº 20% Áõ°¡
+                damageMultiplier = 1f; // ë‘ ë²ˆì§¸ ê³µê²©ì€ 20% ì¦ê°€
                 break;
             case 2:
             case 3:
                 hitRadius = 4f;
                 hitAngle = 90f;
-                damageMultiplier = 1.2f; // ¼¼ ¹øÂ° °ø°İÀº 50% Áõ°¡
+                damageMultiplier = 1.2f; // ì„¸ ë²ˆì§¸ ê³µê²©ì€ 50% ì¦ê°€
                 break;
             case 4:
                 damageMultiplier = 1.5f;
@@ -463,11 +463,11 @@ public class CharacterModel : MonoBehaviour
 
         if (stigma != null && stigma.HasStigma(EStigmaType.Lv8_B))
         {
-            // ÇöÀç Ã¼·Â ºñÀ² °è»ê (0 ~ 1 »çÀÌ)
+            // í˜„ì¬ ì²´ë ¥ ë¹„ìœ¨ ê³„ì‚° (0 ~ 1 ì‚¬ì´)
             float hpPercent = (float)Stat.Stat.curHp / Stat.Stat.maxHp.FinalValue;
             if (hpPercent <= 0.3f)
             {
-                baseDmg *= 1.3f; // ÁÖ´Â ÇÇÇØ 30% Áõ°¡
+                baseDmg *= 1.3f; // ì£¼ëŠ” í”¼í•´ 30% ì¦ê°€
             }
         }
 
@@ -552,11 +552,11 @@ public class CharacterModel : MonoBehaviour
 
         if (stigma != null && stigma.HasStigma(EStigmaType.Lv8_B))
         {
-            // ÇöÀç Ã¼·Â ºñÀ² °è»ê (0 ~ 1 »çÀÌ)
+            // í˜„ì¬ ì²´ë ¥ ë¹„ìœ¨ ê³„ì‚° (0 ~ 1 ì‚¬ì´)
             float hpPercent = (float)Stat.Stat.curHp / Stat.Stat.maxHp.FinalValue;
             if (hpPercent <= 0.3f)
             {
-                baseDmg *= 1.3f; // ÁÖ´Â ÇÇÇØ 30% Áõ°¡
+                baseDmg *= 1.3f; // ì£¼ëŠ” í”¼í•´ 30% ì¦ê°€
             }
         }
 
@@ -613,7 +613,7 @@ public class CharacterModel : MonoBehaviour
     }
     #endregion
 
-    #region Ä³¸¯ÅÍ »óÅÂ ¹× »óÅÂÀÌ»ó
+    #region ìºë¦­í„° ìƒíƒœ ë° ìƒíƒœì´ìƒ
     public void ControlEnable()
     {
         if (isDie) return;
@@ -801,13 +801,13 @@ public class CharacterModel : MonoBehaviour
             canMove = false;
             canAttack = false;
 
-            isWaitingForRelease = true; // ¸·Å¸ Ä¡´Â ÁßÀÌ´Ï ¸¶¿ì½º ¶¿ ¶§±îÁö ±â´Ù¸®¶ó°í »óÅÂ º¯°æ
+            isWaitingForRelease = true; // ë§‰íƒ€ ì¹˜ëŠ” ì¤‘ì´ë‹ˆ ë§ˆìš°ìŠ¤ ë—„ ë•Œê¹Œì§€ ê¸°ë‹¤ë¦¬ë¼ê³  ìƒíƒœ ë³€ê²½
             playerController.isAttacking = true;
 
         }
         else
         {
-            // 2. °¡¸¸È÷ ¼­ÀÖ°Å³ª ÀÌµ¿ Áß¿¡ Áö¼Ó½Ã°£ÀÌ ³¡³µ´Ù¸é
+            // 2. ê°€ë§Œíˆ ì„œìˆê±°ë‚˜ ì´ë™ ì¤‘ì— ì§€ì†ì‹œê°„ì´ ëë‚¬ë‹¤ë©´
             canMove = true;
             canAttack = true;
 
@@ -817,7 +817,7 @@ public class CharacterModel : MonoBehaviour
 
     #endregion
 
-    #region Ä³¸¯ÅÍ ½ºÅÈ °ü¸®
+    #region ìºë¦­í„° ìŠ¤íƒ¯ ê´€ë¦¬
     public void Damaged(float damage,bool isPercent)
     {
         if (isDie || (Buff != null && Buff.isInvincibility)) return;
@@ -841,14 +841,14 @@ public class CharacterModel : MonoBehaviour
 
         if (stat.Stat.curHp <= 0 && !isDie)
         {
-            // Ä³¸¯ÅÍ »ç¸Á Ã³¸®
+            // ìºë¦­í„° ì‚¬ë§ ì²˜ë¦¬
             Die();
         }
     }
 
     private void Die()
     {
-        Debug.Log("Ä³¸¯ÅÍ°¡ »ç¸ÁÇß½À´Ï´Ù.");
+        Debug.Log("ìºë¦­í„°ê°€ ì‚¬ë§í–ˆìŠµë‹ˆë‹¤.");
 
         navMesh.enabled = false;
 
@@ -879,7 +879,7 @@ public class CharacterModel : MonoBehaviour
 
     private IEnumerator FieldRespawnRoutine()
     {
-        yield return new WaitForSeconds(3f); // ´øÀü°ú µ¿ÀÏÇÏ°Ô »ç¸Á ¸ğ¼ÇÀ» º» µÚ 3ÃÊ ÈÄ ºÎÈ°
+        yield return new WaitForSeconds(3f); // ë˜ì „ê³¼ ë™ì¼í•˜ê²Œ ì‚¬ë§ ëª¨ì…˜ì„ ë³¸ ë’¤ 3ì´ˆ í›„ ë¶€í™œ
         Revive();
     }
 
@@ -895,7 +895,7 @@ public class CharacterModel : MonoBehaviour
             MoveToNearestSpawnPoint();
         }
 
-        // °øÅë ºÎÈ° Ã³¸®
+        // ê³µí†µ ë¶€í™œ ì²˜ë¦¬
         Heal(Stat.Stat.maxHp.FinalValue);
         Anim.SetTrigger("Revive");
         isDie = false;
@@ -908,7 +908,7 @@ public class CharacterModel : MonoBehaviour
 
         if (spawnPoints == null || spawnPoints.Length == 0)
         {
-            Debug.LogWarning("[ºÎÈ° ½Ã½ºÅÛ] ¾À¿¡ 'SpawnPoint' ½ºÅ©¸³Æ®¸¦ °¡Áø ¿ÀºêÁ§Æ®°¡ ¾ø¾î Á¦ÀÚ¸® ºÎÈ°ÇÕ´Ï´Ù.");
+            Debug.LogWarning("[ë¶€í™œ ì‹œìŠ¤í…œ] ì”¬ì— 'SpawnPoint' ìŠ¤í¬ë¦½íŠ¸ë¥¼ ê°€ì§„ ì˜¤ë¸Œì íŠ¸ê°€ ì—†ì–´ ì œìë¦¬ ë¶€í™œí•©ë‹ˆë‹¤.");
             return;
         }
 
@@ -938,7 +938,7 @@ public class CharacterModel : MonoBehaviour
 
             if (wasNavMeshEnabled) navMesh.enabled = true;
 
-            Debug.Log($"<color=cyan>[ÇÊµå ºÎÈ°] °¡Àå °¡±î¿î ½ºÆùÆ÷ÀÎÆ®·Î ÀÌµ¿: {nearestPoint.gameObject.name} ({closestDistance:F1}m)</color>");
+            Debug.Log($"<color=cyan>[í•„ë“œ ë¶€í™œ] ê°€ì¥ ê°€ê¹Œìš´ ìŠ¤í°í¬ì¸íŠ¸ë¡œ ì´ë™: {nearestPoint.gameObject.name} ({closestDistance:F1}m)</color>");
         }
     }
 
@@ -1086,14 +1086,14 @@ public class CharacterModel : MonoBehaviour
 
     #endregion
 
-    #region »óÈ£ÀÛ¿ë
+    #region ìƒí˜¸ì‘ìš©
     public void TryInteract()
     {
         Collider[] targets = Physics.OverlapSphere(transform.position, interactableDistance, interactableLayer);
 
         if (targets.Length <= 0)
         {
-            Debug.Log("»óÈ£ÀÛ¿ë ¿ÀºêÁ§Æ® ¾øÀ½");
+            Debug.Log("ìƒí˜¸ì‘ìš© ì˜¤ë¸Œì íŠ¸ ì—†ìŒ");
             return;
         }
 
@@ -1114,12 +1114,12 @@ public class CharacterModel : MonoBehaviour
         {
             if (interactable.isLocked) return;
 
-            // È¦µùÇüÀÌ°Å³ª ÀÚµ¿ ÁøÇàÇüÀÎ °æ¿ì ÄÚ·çÆ¾ ½ÇÇà
+            // í™€ë”©í˜•ì´ê±°ë‚˜ ìë™ ì§„í–‰í˜•ì¸ ê²½ìš° ì½”ë£¨í‹´ ì‹¤í–‰
             if (interactable.isHoldInteraction || interactable.isAutoProgress)
             {
                 StartInteraction(interactable);
             }
-            else // ÀÏ¹İ Å¬¸¯Çü
+            else // ì¼ë°˜ í´ë¦­í˜•
             {
                 if (interactable.Interact(this.transform))
                     HandlePlayerReaction(interactable.interactType);
@@ -1129,7 +1129,7 @@ public class CharacterModel : MonoBehaviour
 
     public void StartInteraction(IInteractable interactable)
     {
-        // ÀÌ¹Ì ÁøÇà ÁßÀÎ°Ô ÀÖ´Ù¸é Ãë¼ÒÇÏ°í »õ·Î ½ÃÀÛ
+        // ì´ë¯¸ ì§„í–‰ ì¤‘ì¸ê²Œ ìˆë‹¤ë©´ ì·¨ì†Œí•˜ê³  ìƒˆë¡œ ì‹œì‘
         CancelInteraction();
         _interactionRoutine = StartCoroutine(InteractionProcessRoutine(interactable));
     }
@@ -1139,7 +1139,7 @@ public class CharacterModel : MonoBehaviour
         float timer = 0f;
         Vector3 startPos = transform.position;
 
-        // 1. °ÔÀÌÁö UI ½ÃÀÛ
+        // 1. ê²Œì´ì§€ UI ì‹œì‘
         UIManager.Instance.mainUI.SetGaugeUI(true, interactable.interactName, 0f);
 
         playerController.StopMove();
@@ -1147,40 +1147,40 @@ public class CharacterModel : MonoBehaviour
 
         while (timer < interactable.holdTime)
         {
-            // --- Ãë¼Ò Á¶°Ç Ã¼Å© ---
+            // --- ì·¨ì†Œ ì¡°ê±´ ì²´í¬ ---
 
-            // A. È¦µùÇüÀÏ ¶§¸¸ Å°¸¦ ¶Ã´ÂÁö °Ë»ç (AutoProgress´Â ÀÌ °Ë»ç¸¦ °Ç³Ê¶Ü)
+            // A. í™€ë”©í˜•ì¼ ë•Œë§Œ í‚¤ë¥¼ ë—ëŠ”ì§€ ê²€ì‚¬ (AutoProgressëŠ” ì´ ê²€ì‚¬ë¥¼ ê±´ë„ˆëœ€)
             if (interactable.isHoldInteraction && !Input.GetKey(KeyCode.G))
             {
-                Debug.Log("È¦µù Áß´ÜÀ¸·Î Ãë¼Ò");
+                Debug.Log("í™€ë”© ì¤‘ë‹¨ìœ¼ë¡œ ì·¨ì†Œ");
                 break;
             }
 
-            // --- ½Ã°£ ¾÷µ¥ÀÌÆ® ---
+            // --- ì‹œê°„ ì—…ë°ì´íŠ¸ ---
             timer += Time.deltaTime;
 
-            // 2. °ÔÀÌÁö ½Ç½Ã°£ ¾÷µ¥ÀÌÆ®
-            float progress = Mathf.Clamp01(timer / interactable.holdTime); // 0~1 »çÀÌ °ª °íÁ¤
+            // 2. ê²Œì´ì§€ ì‹¤ì‹œê°„ ì—…ë°ì´íŠ¸
+            float progress = Mathf.Clamp01(timer / interactable.holdTime); // 0~1 ì‚¬ì´ ê°’ ê³ ì •
             UIManager.Instance.mainUI.SetGaugeUI(true, interactable.interactName, progress);
 
             yield return null;
         }
 
-        // 3. °á°ú Ã³¸®
+        // 3. ê²°ê³¼ ì²˜ë¦¬
         if (timer >= interactable.holdTime)
         {
-            // ¼º°ø ½Ã ÃÖÁ¾ °ÔÀÌÁö 100% ÇÑ ¹ø ´õ °»½Å (½Ã°¢Àû ¾ÈÁ¤°¨)
+            // ì„±ê³µ ì‹œ ìµœì¢… ê²Œì´ì§€ 100% í•œ ë²ˆ ë” ê°±ì‹  (ì‹œê°ì  ì•ˆì •ê°)
             UIManager.Instance.mainUI.SetGaugeUI(true, interactable.interactName, 1f);
             interactable.Interact(this.transform);
         }
         else
         {
-            // ½ÇÆĞ ½Ã Ã³¸®
+            // ì‹¤íŒ¨ ì‹œ ì²˜ë¦¬
             interactable.OnInteractCancel();
             Anim.SetTrigger("Interact_Cancel");
         }
 
-        // ¾à°£ÀÇ µô·¹ÀÌ ÈÄ °ÔÀÌÁö ²ô±â (·Î¾ÆÃ³·³ ¿Ï·á Á÷ÈÄ ¹Ù·Î »ç¶óÁö¸é ½É½ÉÇÏ´Ï±î¿ä)
+        // ì•½ê°„ì˜ ë”œë ˆì´ í›„ ê²Œì´ì§€ ë„ê¸° (ë¡œì•„ì²˜ëŸ¼ ì™„ë£Œ ì§í›„ ë°”ë¡œ ì‚¬ë¼ì§€ë©´ ì‹¬ì‹¬í•˜ë‹ˆê¹Œìš”)
         yield return new WaitForSeconds(0.1f);
         UIManager.Instance.mainUI.SetGaugeUI(false);
 
@@ -1194,20 +1194,20 @@ public class CharacterModel : MonoBehaviour
             StopCoroutine(_interactionRoutine);
             _interactionRoutine = null;
 
-            // UI ²ô±â ¹× ³»ºÎ »óÅÂ ÃÊ±âÈ­
+            // UI ë„ê¸° ë° ë‚´ë¶€ ìƒíƒœ ì´ˆê¸°í™”
             UIManager.Instance.mainUI.SetGaugeUI(false);
-            // ÇÊ¿äÇÏ´Ù¸é Anim.SetTrigger("Interact_Cancel"); È£Ãâ
-            Debug.Log("»óÈ£ÀÛ¿ëÀÌ ´Ù¸¥ ¾×¼Ç¿¡ ÀÇÇØ Ãë¼ÒµÇ¾ú½À´Ï´Ù.");
+            // í•„ìš”í•˜ë‹¤ë©´ Anim.SetTrigger("Interact_Cancel"); í˜¸ì¶œ
+            Debug.Log("ìƒí˜¸ì‘ìš©ì´ ë‹¤ë¥¸ ì•¡ì…˜ì— ì˜í•´ ì·¨ì†Œë˜ì—ˆìŠµë‹ˆë‹¤.");
         }
     }
 
     private void HandlePlayerReaction(InteractType type)
     {
-        // NPC´Â ÇÃ·¹ÀÌ¾î ¾Ö´Ï¸ŞÀÌ¼ÇÀ» Àç»ıÇÏÁö ¾ÊÀ½
+        // NPCëŠ” í”Œë ˆì´ì–´ ì• ë‹ˆë©”ì´ì…˜ì„ ì¬ìƒí•˜ì§€ ì•ŠìŒ
         if (type == InteractType.NPC)
         {
-            Debug.Log("NPC¿Í ´ëÈ­¸¦ ½ÃÀÛÇÕ´Ï´Ù.");
-            playerController.StopMove(); // ´ëÈ­ Áß ÀÌµ¿¸¸ Á¤Áö
+            Debug.Log("NPCì™€ ëŒ€í™”ë¥¼ ì‹œì‘í•©ë‹ˆë‹¤.");
+            playerController.StopMove(); // ëŒ€í™” ì¤‘ ì´ë™ë§Œ ì •ì§€
             return;
         }
 
@@ -1216,24 +1216,24 @@ public class CharacterModel : MonoBehaviour
             playerController.StopMove();
         }
 
-        // »óÈ£ÀÛ¿ë ¿ÀºêÁ§Æ® Á¾·ùº° ¾Ö´Ï¸ŞÀÌ¼Ç ºĞ±â
-        playerController.StopMove(); // ¿ÀºêÁ§Æ® »óÈ£ÀÛ¿ë ½Ã ÀÌµ¿ Á¤Áö
+        // ìƒí˜¸ì‘ìš© ì˜¤ë¸Œì íŠ¸ ì¢…ë¥˜ë³„ ì• ë‹ˆë©”ì´ì…˜ ë¶„ê¸°
+        playerController.StopMove(); // ì˜¤ë¸Œì íŠ¸ ìƒí˜¸ì‘ìš© ì‹œ ì´ë™ ì •ì§€
 
         switch (type)
         {
             case InteractType.Lever:
-                Anim.SetTrigger("Interact_Lever"); // ·¹¹ö ´ç±â´Â ¸ğ¼Ç
-                Debug.Log("·¹¹ö ÀÛµ¿ ¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı");
+                Anim.SetTrigger("Interact_Lever"); // ë ˆë²„ ë‹¹ê¸°ëŠ” ëª¨ì…˜
+                Debug.Log("ë ˆë²„ ì‘ë™ ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ");
                 break;
 
             case InteractType.Gathering:
-                Anim.SetTrigger("Interact_Gather"); // Çã¸® ¼÷¿© Áİ´Â ¸ğ¼Ç
-                Debug.Log("Ã¤Áı ¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı");
+                Anim.SetTrigger("Interact_Gather"); // í—ˆë¦¬ ìˆ™ì—¬ ì¤ëŠ” ëª¨ì…˜
+                Debug.Log("ì±„ì§‘ ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ");
                 break;
 
             case InteractType.Portal:
-                // Æ÷Å»Àº º¸Åë ¾Ö´Ï¸ŞÀÌ¼Ç ¾øÀÌ ÀÌÆåÆ®³ª ¾À ÀüÈ¯
-                Debug.Log("Æ÷Å» ÁøÀÔ");
+                // í¬íƒˆì€ ë³´í†µ ì• ë‹ˆë©”ì´ì…˜ ì—†ì´ ì´í™íŠ¸ë‚˜ ì”¬ ì „í™˜
+                Debug.Log("í¬íƒˆ ì§„ì…");
                 break;
 
             case InteractType.Jump:
@@ -1251,7 +1251,7 @@ public class CharacterModel : MonoBehaviour
 
     #endregion
 
-    #region ±âÅ¸
+    #region ê¸°íƒ€
     public IEnumerator LevelUpEffect()
     {
         PoolableMono effect = PoolManager.Instance.Pop(levelUpEffect.name);
@@ -1272,19 +1272,19 @@ public class CharacterModel : MonoBehaviour
 #if UNITY_EDITOR
     private void OnDrawGizmos()
     {
-        // ±âÁî¸ğ°¡ ±×·ÁÁú ±âÁØ À§Ä¡ (¹ß ¹Ø ±âÁØÀÌ¸é transform.position, °¡½¿ ³ôÀÌ¸é ¾à°£ ¿Ã¸²)
-        Vector3 origin = transform.position;// + Vector3.up; // ÇÊ¿ä¿¡ µû¶ó ³ôÀÌ Á¶Àı
+        // ê¸°ì¦ˆëª¨ê°€ ê·¸ë ¤ì§ˆ ê¸°ì¤€ ìœ„ì¹˜ (ë°œ ë°‘ ê¸°ì¤€ì´ë©´ transform.position, ê°€ìŠ´ ë†’ì´ë©´ ì•½ê°„ ì˜¬ë¦¼)
+        Vector3 origin = transform.position;// + Vector3.up; // í•„ìš”ì— ë”°ë¼ ë†’ì´ ì¡°ì ˆ
 
-        // 1. ºÎÃ¤²ÃÀÇ ¿ŞÂÊ°ú ¿À¸¥ÂÊ °æ°è¼± ¹æÇâ(Vector3)À» °è»êÇÕ´Ï´Ù.
-        // transform.forward(Á¤¸é)¸¦ YÃà ±âÁØÀ¸·Î ÃÑ °¢µµÀÇ Àı¹İ¸¸Å­ ÁÂ¿ì·Î È¸Àü½ÃÅµ´Ï´Ù.
+        // 1. ë¶€ì±„ê¼´ì˜ ì™¼ìª½ê³¼ ì˜¤ë¥¸ìª½ ê²½ê³„ì„  ë°©í–¥(Vector3)ì„ ê³„ì‚°í•©ë‹ˆë‹¤.
+        // transform.forward(ì •ë©´)ë¥¼ Yì¶• ê¸°ì¤€ìœ¼ë¡œ ì´ ê°ë„ì˜ ì ˆë°˜ë§Œí¼ ì¢Œìš°ë¡œ íšŒì „ì‹œí‚µë‹ˆë‹¤.
         Vector3 leftBoundary = Quaternion.Euler(0, -90 / 2f, 0) * transform.forward;
         Vector3 rightBoundary = Quaternion.Euler(0, 90 / 2f, 0) * transform.forward;
 
-        // 2. ºÎÃ¤²Ã ³»ºÎ¸¦ ¹İÅõ¸íÇÏ°Ô »öÄ¥ÇÕ´Ï´Ù. (¼±ÅÃ »çÇ×, ½ÃÀÎ¼ºÀÌ ¾ÆÁÖ ÁÁ¾ÆÁü)
-        Handles.color = new Color(1f, 0f, 0f, 0.2f); // »¡°£»ö, Åõ¸íµµ 20%
+        // 2. ë¶€ì±„ê¼´ ë‚´ë¶€ë¥¼ ë°˜íˆ¬ëª…í•˜ê²Œ ìƒ‰ì¹ í•©ë‹ˆë‹¤. (ì„ íƒ ì‚¬í•­, ì‹œì¸ì„±ì´ ì•„ì£¼ ì¢‹ì•„ì§)
+        Handles.color = new Color(1f, 0f, 0f, 0.2f); // ë¹¨ê°„ìƒ‰, íˆ¬ëª…ë„ 20%
         Handles.DrawSolidArc(origin, Vector3.up, leftBoundary, 90, 90);
 
-        // 3. ºÎÃ¤²ÃÀÇ Å×µÎ¸® ¼±À» ±×¸³´Ï´Ù.
+        // 3. ë¶€ì±„ê¼´ì˜ í…Œë‘ë¦¬ ì„ ì„ ê·¸ë¦½ë‹ˆë‹¤.
         Handles.color = Color.yellow;
         Handles.DrawWireArc(origin, Vector3.up, leftBoundary, 90, 90);
         Handles.DrawLine(origin, origin + leftBoundary * 90);

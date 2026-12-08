@@ -4,11 +4,11 @@ using UnityEngine.AI;
 
 enum EState
 {
-    Idle, // ´ë±â »óÅÂ - ¾Æ¹«°Íµµ ÇÏÁö ¾Ê´Â »óÅÂ
-    Patrol, // ¼øÂû »óÅÂ - Á¤ÇØÁø ¹üÀ§ ³»¿¡¼­ µ¹¾Æ´Ù´Ï´Â »óÅÂ
-    Chase, // ÃßÀû »óÅÂ - ÇÃ·¹ÀÌ¾î¸¦ ÀÎ½ÄÇÏ¿©, ÃßÀûÇÏ´Â »óÅÂ
-    Attack, // °ø°İ »óÅÂ - ÇÃ·¹ÀÌ¾î°¡ °ø°İ ¹üÀ§ ¾È¿¡ µé¾î¿Í¼­ °ø°İÇÏ´Â »óÅÂ
-    Return, // ±ÍÈ¯ »óÅÂ - ¸ó½ºÅÍ°¡ ½ºÆù Æ÷ÀÎÆ®·ÎºÎÅÍ ³Ê¹« ¸Ö¾îÁ®¼­ or ÇÃ·¹ÀÌ¾î°¡ ¸ó½ºÅÍ·ÎºÎÅÍ ³Ê¹« ¸Ö¾îÁ®¼­ ½ºÆùÆ÷ÀÎÆ®·Î ±ÍÈ¯ÇÏ´Â »óÅÂ
+    Idle, // ëŒ€ê¸° ìƒíƒœ - ì•„ë¬´ê²ƒë„ í•˜ì§€ ì•ŠëŠ” ìƒíƒœ
+    Patrol, // ìˆœì°° ìƒíƒœ - ì •í•´ì§„ ë²”ìœ„ ë‚´ì—ì„œ ëŒì•„ë‹¤ë‹ˆëŠ” ìƒíƒœ
+    Chase, // ì¶”ì  ìƒíƒœ - í”Œë ˆì´ì–´ë¥¼ ì¸ì‹í•˜ì—¬, ì¶”ì í•˜ëŠ” ìƒíƒœ
+    Attack, // ê³µê²© ìƒíƒœ - í”Œë ˆì´ì–´ê°€ ê³µê²© ë²”ìœ„ ì•ˆì— ë“¤ì–´ì™€ì„œ ê³µê²©í•˜ëŠ” ìƒíƒœ
+    Return, // ê·€í™˜ ìƒíƒœ - ëª¬ìŠ¤í„°ê°€ ìŠ¤í° í¬ì¸íŠ¸ë¡œë¶€í„° ë„ˆë¬´ ë©€ì–´ì ¸ì„œ or í”Œë ˆì´ì–´ê°€ ëª¬ìŠ¤í„°ë¡œë¶€í„° ë„ˆë¬´ ë©€ì–´ì ¸ì„œ ìŠ¤í°í¬ì¸íŠ¸ë¡œ ê·€í™˜í•˜ëŠ” ìƒíƒœ
     Die
 }
 
@@ -53,15 +53,15 @@ public class EnemyModel : EnemyBase
 
     private void ResetAggro()
     {
-        // 1. ÀÌ¹Ì Á×Àº ¸ó½ºÅÍ¶ó¸é ÃÊ±âÈ­ ¿¬»êÀ» °Ç³Ê¶İ´Ï´Ù.
+        // 1. ì´ë¯¸ ì£½ì€ ëª¬ìŠ¤í„°ë¼ë©´ ì´ˆê¸°í™” ì—°ì‚°ì„ ê±´ë„ˆëœë‹ˆë‹¤.
         if (_isDead) return;
 
-        Debug.Log($"[{gameObject.name}] ÇÃ·¹ÀÌ¾î »ç¸Á ÀÎÁö: ¾î±×·Î¸¦ ÃÊ±âÈ­ÇÏ°í Á¦ÀÚ¸®·Î º¹±ÍÇÕ´Ï´Ù.");
+        Debug.Log($"[{gameObject.name}] í”Œë ˆì´ì–´ ì‚¬ë§ ì¸ì§€: ì–´ê·¸ë¡œë¥¼ ì´ˆê¸°í™”í•˜ê³  ì œìë¦¬ë¡œ ë³µê·€í•©ë‹ˆë‹¤.");
 
-        // 2. ±âº» È£Àü¼º ¹× ¾î±×·Î ºñÈ°¼ºÈ­
+        // 2. ê¸°ë³¸ í˜¸ì „ì„± ë° ì–´ê·¸ë¡œ ë¹„í™œì„±í™”
         isAggressive = false;
 
-        // 3. ÇöÀç ÇÃ·¹ÀÌ¾î¸¦ ÆĞ°í ÀÖ°Å³ª(Attack) ÂÑ¾Æ°¡´Â Áß(Chase)ÀÌ¾ú´Ù¸é Áï½Ã ÁıÀ¸·Î µ¹·Áº¸³À´Ï´Ù.
+        // 3. í˜„ì¬ í”Œë ˆì´ì–´ë¥¼ íŒ¨ê³  ìˆê±°ë‚˜(Attack) ì«“ì•„ê°€ëŠ” ì¤‘(Chase)ì´ì—ˆë‹¤ë©´ ì¦‰ì‹œ ì§‘ìœ¼ë¡œ ëŒë ¤ë³´ëƒ…ë‹ˆë‹¤.
         if (curState == EState.Chase || curState == EState.Attack)
         {
             curState = EState.Return;
@@ -154,7 +154,7 @@ public class EnemyModel : EnemyBase
                     curState = EState.Return;
                     stateMachine.ChangeState(new ReturnState(this));
                 }
-                // ÃßÀû »óÅÂ¿¡¼­ÀÇ Çàµ¿
+                // ì¶”ì  ìƒíƒœì—ì„œì˜ í–‰ë™
                 break;
             case EState.Attack:
                 if (stateMachine.CurState is AttackState attack && attack.changeState)
@@ -175,10 +175,10 @@ public class EnemyModel : EnemyBase
                         stateMachine.ChangeState(new ReturnState(this));
                     }
                 }
-                // °ø°İ »óÅÂ¿¡¼­ÀÇ Çàµ¿
+                // ê³µê²© ìƒíƒœì—ì„œì˜ í–‰ë™
                 break;
             case EState.Return:
-                // ½ºÆù Æ÷ÀÎÆ®·Î º¹±Í ÈÄ Idle »óÅÂ·Î ÀÚµ¿ ÀüÈ¯
+                // ìŠ¤í° í¬ì¸íŠ¸ë¡œ ë³µê·€ í›„ Idle ìƒíƒœë¡œ ìë™ ì „í™˜
                 if (stateMachine.CurState is ReturnState returnState && !returnState.isReturning)
                 {
                     curState = EState.Idle;
@@ -238,7 +238,7 @@ public class EnemyModel : EnemyBase
 
     public virtual void Attack()
     {
-        Debug.Log("°ø°İ ½ÇÇà");
+        Debug.Log("ê³µê²© ì‹¤í–‰");
     }
 
     protected void PerformBoxMeleeAttack(float boxWidthHalf, float boxHeightHalf, float centerOffsetY)
@@ -265,7 +265,7 @@ public class EnemyModel : EnemyBase
     public virtual void AttackEnd()
     {
         canAttack = true;
-        Debug.Log("°ø°İ¸ğ¼Ç ³¡");
+        Debug.Log("ê³µê²©ëª¨ì…˜ ë");
     }
 
 
@@ -327,22 +327,22 @@ public class EnemyModel : EnemyBase
     {
         if (_stat == null) return;
 
-        // ÃßÀû ¹üÀ§ (³ë¶õ»ö)
+        // ì¶”ì  ë²”ìœ„ (ë…¸ë€ìƒ‰)
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, _stat.detactRange);
 
-        // °ø°İ ¹üÀ§ (»¡°£»ö)
+        // ê³µê²© ë²”ìœ„ (ë¹¨ê°„ìƒ‰)
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, _stat.attackRange);
     }
 }
 /// <summary>
-/// Àü¹æ ¹Ú½º ¹üÀ§¸¦ »ç¿ëÇÏ´Â ÀÏ¹İ ±ÙÁ¢ ¸ó½ºÅÍÀÇ °øÅë °ø°İ ±¸ÇöÀÔ´Ï´Ù.
-/// ÇÊµå ÀÌ¸§À» À¯ÁöÇÏ¿© ±âÁ¸ ÇÁ¸®ÆÕÀÇ Á÷·ÄÈ­ °ªÀ» º¸Á¸ÇÕ´Ï´Ù.
+/// ì „ë°© ë°•ìŠ¤ ë²”ìœ„ë¥¼ ì‚¬ìš©í•˜ëŠ” ì¼ë°˜ ê·¼ì ‘ ëª¬ìŠ¤í„°ì˜ ê³µí†µ ê³µê²© êµ¬í˜„ì…ë‹ˆë‹¤.
+/// í•„ë“œ ì´ë¦„ì„ ìœ ì§€í•˜ì—¬ ê¸°ì¡´ í”„ë¦¬íŒ¹ì˜ ì§ë ¬í™” ê°’ì„ ë³´ì¡´í•©ë‹ˆë‹¤.
 /// </summary>
 public abstract class BoxMeleeEnemy : EnemyModel
 {
-    [Header("¿À¹ö·¦ ¹Ú½º ¼³Á¤")]
+    [Header("ì˜¤ë²„ë© ë°•ìŠ¤ ì„¤ì •")]
     public float boxWidthHalf = 1.2f;
     public float boxHeightHalf = 1.0f;
     public float centerOffsetY = 1.0f;

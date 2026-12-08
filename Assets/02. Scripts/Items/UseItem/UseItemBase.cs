@@ -13,7 +13,7 @@ public abstract class UseItemBase : ItemBase
 
     public override void OnAddInventory()
     {
-        Debug.Log("¿Œ∫•≈‰∏Æ √ﬂ∞° : " + itemBaseSO.itemName);
+        Debug.Log("Ïù∏Î≤§ÌÜ†Î¶¨ Ï∂îÍ∞Ä : " + itemBaseSO.itemName);
         GameEvent.OnGetItem?.Invoke(itemBaseSO.itemID);
     }
 
