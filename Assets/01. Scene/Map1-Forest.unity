@@ -51443,7 +51443,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1348407145}
-  - component: {fileID: 1348407144}
   m_Layer: 0
   m_Name: Postprocessing Volume
   m_TagString: Untagged
@@ -51451,23 +51450,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1348407144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1348407143}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 0}
-  isGlobal: 0
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!4 &1348407145
 Transform:
   m_ObjectHideFlags: 0

@@ -102,3 +102,6 @@ InitTestScene*.unity*
 # /Assets/MedievalKingdomUI
 Build0528.zip
 Build.zip
+
+# Local dev docs / DevLogs (not tracked)
+/[Dd]ocs/
